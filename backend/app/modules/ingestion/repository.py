@@ -1,4 +1,3 @@
-
 from typing import Any
 from uuid import UUID
 
@@ -74,7 +73,7 @@ class IngestionRepository:
                 total_records=total_records,
                 accepted_records=0,
                 duplicate_records=0,
-                status="COMPLETED",
+                status="PROCESSING",
             )
             .on_conflict_do_nothing(
                 constraint="uq_ingestion_batches_source_idempotency"
@@ -114,6 +113,7 @@ class IngestionRepository:
         source_system_id: UUID | None = None,
         offset: int = 0,
         limit: int = 20,
+        status: str | None = None,
     ) -> tuple[list[IngestionBatch], int]:
 
         statement = select(IngestionBatch)
@@ -126,10 +126,14 @@ class IngestionRepository:
             statement = statement.where(
                 IngestionBatch.source_system_id == source_system_id
             )
-
             count_statement = count_statement.where(
                 IngestionBatch.source_system_id == source_system_id
             )
+
+        if status is not None:
+            normalized_status = status.strip().upper()
+            statement = statement.where(IngestionBatch.status == normalized_status)
+            count_statement = count_statement.where(IngestionBatch.status == normalized_status)
 
         statement = (
             statement
