@@ -86,3 +86,11 @@ class RawTransaction(Base):
         nullable=False,
         server_default=func.now(),
     )
+
+    validation_status: Mapped[str] = mapped_column(
+        String(20),
+        nullable=False,
+        default="PENDING",
+        server_default="PENDING",
+        index=True,
+    )

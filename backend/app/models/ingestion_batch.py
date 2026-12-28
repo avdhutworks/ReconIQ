@@ -32,7 +32,11 @@ class IngestionBatch(Base):
     # The API processes a batch synchronously. PROCESSING is an in-transaction
     # state; COMPLETED is the state visible after a successful commit.
     status: Mapped[str] = mapped_column(
-        String(20), nullable=False, default="COMPLETED", server_default="COMPLETED"
+        String(20),
+        nullable=False,
+        default="COMPLETED",
+        server_default="COMPLETED",
+        index=True,
     )
     total_records: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
     accepted_records: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")

@@ -7,6 +7,7 @@ from app.modules.ingestion.router import router as ingestion_router
 from app.modules.source_systems.router import (
     router as source_system_router,
 )
+from app.modules.validation.router import router as validation_router
 
 
 app = FastAPI(
@@ -31,3 +32,4 @@ def root():
 app.include_router(health_router)
 app.include_router(source_system_router)
 app.include_router(ingestion_router)
+app.include_router(validation_router)
