@@ -8,3 +8,5 @@ psycopg[binary]
 alembic
 pytest
 httpx
+pytest-cov
+pytest-html
